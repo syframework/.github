@@ -8,19 +8,19 @@ A PHP web framework built from bricks. Each brick adds exactly one concept — a
 sy/template → sy/component → sy/webcomponent → sy/html → sy/bootstrap → sy/project
 ```
 
-| | Package | What it adds | Reach for it when you want |
+| Level | Package | What it adds | Reach for it when you want |
 |---|---|---|---|
 | 1 | [`sy/template`](https://github.com/syframework/template) | text with `{SLOT}` variables and `BEGIN`/`END` blocks | a template engine, nothing else |
 | 2 | [`sy/component`](https://github.com/syframework/component) | slots and blocks that hold other components, `added`/`mount`/`mounted` hooks, translators | to nest components |
 | 3 | [`sy/webcomponent`](https://github.com/syframework/webcomponent) | CSS and JS aggregated upward into the ancestors | components that ship their own assets |
+| 3′ | [`google-analytics`](https://github.com/syframework/google-analytics), [`google-tag-manager`](https://github.com/syframework/google-tag-manager), [`pwaupdate`](https://github.com/syframework/pwaupdate), [`cookieconsent`](https://github.com/syframework/cookieconsent), [`photoswipe`](https://github.com/syframework/photoswipe) | a widget that ends the chain: `head` scripts, a service worker, a consent popup, a gallery | to drop one finished feature into a page |
 | 4 | [`sy/html`](https://github.com/syframework/html) | `Element`, `Form`, `Table`, `Navigation`, `Panel`, and `Page` | ready-made HTML building blocks, no CSS imposed |
 | 5 | [`sy/bootstrap`](https://github.com/syframework/bootstrap) | application core: routing, pages, services, users, API — plus a Bootstrap 5 UI kit | to build a real website |
+| 5′ | [`bootstrap-article`](https://github.com/syframework/bootstrap-article), [`bootstrap-cms`](https://github.com/syframework/bootstrap-cms), [`bootstrap-link`](https://github.com/syframework/bootstrap-link), [`bootstrap-location`](https://github.com/syframework/bootstrap-location), [`bootstrap-message`](https://github.com/syframework/bootstrap-message) | partial applications: routes, tables, permissions and UI for a blog, a CMS, social links, geolocation, messaging | a whole feature, not a primitive |
+| 5″ | [`bootstrap-wysiwyg`](https://github.com/syframework/bootstrap-wysiwyg) | the shared CKEditor 4 engine, its PHP component and the `/editor` backend | one editor for several plugins |
 | 6 | [`sy/project`](https://github.com/syframework/project) | the project skeleton: `Project\` namespace, boot constants, containers, asset build, SQL baseline | to start a new site in one command |
 
-Two side branches, where the chain is used rather than extended:
-
-- **Terminal widgets** hang off level 3: [`google-analytics`](https://github.com/syframework/google-analytics), [`google-tag-manager`](https://github.com/syframework/google-tag-manager), [`pwaupdate`](https://github.com/syframework/pwaupdate), [`cookieconsent`](https://github.com/syframework/cookieconsent), [`photoswipe`](https://github.com/syframework/photoswipe). Drop them in a page and they are done.
-- **Plugins** are not bricks, they are partial applications: [`bootstrap-article`](https://github.com/syframework/bootstrap-article) brings a blog (routes, tables, permissions, editor), [`bootstrap-cms`](https://github.com/syframework/bootstrap-cms) brings pages, and `bootstrap-link`, `bootstrap-location`, `bootstrap-message` bring one feature each. `bootstrap-wysiwyg` is the shared editor engine the editor-consuming plugins delegate to.
+Rows marked `′` are where the chain is *used*, not extended: a widget adds no abstraction, and a plugin is a partial application rather than a brick — it sits above `sy/bootstrap` without adding a primitive.
 
 The lower a brick, the less it decides for you: `sy/component` has no opinion on markup, `sy/html` picks a vocabulary but no style, `sy/bootstrap` picks Bootstrap 5 and its UI kit, `sy/project` picks the layout.
 
