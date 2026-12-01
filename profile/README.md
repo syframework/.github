@@ -8,6 +8,8 @@ A PHP web framework built from bricks. Each brick adds exactly one concept — a
 sy/template → sy/component → sy/webcomponent → sy/html → sy/bootstrap → sy/project
 ```
 
+Every arrow is a Composer `require`: a package is built on the one on its left and needs none of the ones on its right. So the chain never has to be taken whole — requiring `sy/html` installs the three links on its left plus the service bricks they use, and nothing above it.
+
 | Level | Package | What it adds | Reach for it when you want |
 |---|---|---|---|
 | 1 | [`sy/template`](https://github.com/syframework/template) | text with `{SLOT}` variables and `BEGIN`/`END` blocks | a template engine, nothing else |
