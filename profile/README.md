@@ -2,6 +2,8 @@
 
 A PHP web framework built from bricks. Each brick adds exactly one concept — and **nothing above a brick is required to use that brick**.
 
+## The composition chain
+
 ```text
 sy/template → sy/component → sy/webcomponent → sy/html → sy/bootstrap → sy/project
 ```
@@ -18,11 +20,22 @@ sy/template → sy/component → sy/webcomponent → sy/html → sy/bootstrap �
 Two side branches, where the chain is used rather than extended:
 
 - **Terminal widgets** hang off level 3: [`google-analytics`](https://github.com/syframework/google-analytics), [`google-tag-manager`](https://github.com/syframework/google-tag-manager), [`pwaupdate`](https://github.com/syframework/pwaupdate), [`cookieconsent`](https://github.com/syframework/cookieconsent), [`photoswipe`](https://github.com/syframework/photoswipe). Drop them in a page and they are done.
-- **Plugins** are not bricks, they are partial applications: [`bootstrap-article`](https://github.com/syframework/bootstrap-article) brings a blog (routes, tables, permissions, editor), [`bootstrap-cms`](https://github.com/syframework/bootstrap-cms) brings pages, and `bootstrap-link`, `bootstrap-location`, `bootstrap-message` bring one feature each.
-
-**Supporting bricks** render nothing and are used *by* the chain, not below it: `container` (PSR-11), `event` (PSR-14), `cache` (PSR-16), `db` and `mysql` (persistence), `http` and `translate` (web plumbing), `stopwatch` and `debug` (diagnostics), `mail`, and the developer tools `genini`, `flyway` and `coding-standard`.
+- **Plugins** are not bricks, they are partial applications: [`bootstrap-article`](https://github.com/syframework/bootstrap-article) brings a blog (routes, tables, permissions, editor), [`bootstrap-cms`](https://github.com/syframework/bootstrap-cms) brings pages, and `bootstrap-link`, `bootstrap-location`, `bootstrap-message` bring one feature each. `bootstrap-wysiwyg` is the shared editor engine the editor-consuming plugins delegate to.
 
 The lower a brick, the less it decides for you: `sy/component` has no opinion on markup, `sy/html` picks a vocabulary but no style, `sy/bootstrap` picks Bootstrap 5 and its UI kit, `sy/project` picks the layout.
+
+## Supporting bricks
+
+These render nothing. You call them, and each one plugs into one level of the chain instead of sitting below it:
+
+| Concern | Packages | Attached at |
+|---|---|---|
+| Infrastructure | [`container`](https://github.com/syframework/container) (PSR-11), [`event`](https://github.com/syframework/event) (PSR-14), [`cache`](https://github.com/syframework/cache) (PSR-16) | `sy/bootstrap` |
+| Persistence | [`db`](https://github.com/syframework/db) (PDO gate, transactions, query log), [`mysql`](https://github.com/syframework/mysql) (CRUD, `Select`, `Where`, cache) | `db` under `mysql`, `mysql` under `sy/bootstrap` |
+| Web plumbing | [`http`](https://github.com/syframework/http) (superglobals, redirects), [`translate`](https://github.com/syframework/translate) (PHP arrays, Gettext, language detection) | `sy/component` |
+| Diagnostics | [`stopwatch`](https://github.com/syframework/stopwatch) (named timers), [`debug`](https://github.com/syframework/debug) (file, web, tag and query loggers) | `stopwatch` under `debug`, `debug` under `sy/component` |
+| Mail | [`mail`](https://github.com/syframework/mail) (`Sy\Mail` over PHPMailer, plus `Sy\Mail\Template\Html`, a level-3 webcomponent, for the body) | `sy/bootstrap` |
+| Developer tools | [`genini`](https://github.com/syframework/genini) (INI generation), [`flyway`](https://github.com/syframework/flyway) (migrations), [`coding-standard`](https://github.com/syframework/coding-standard) (PHPCS ruleset) | `sy/project` |
 
 ## Quick start
 
